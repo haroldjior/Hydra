@@ -1,0 +1,158 @@
+Note Hydra
+
+Source :
+
+>oscillator : a visual oscillator, goes from black to white smoothly
+osc(
+    frequency : how many oscillations along the screen
+    sync : how fast they move
+    RGB offset : offsets each color channel
+)
+
+
+>solid : output a solid color that covers the whole screen
+solid(
+    Red : value for red channel
+    Green : value for green channel
+    Blue : value for blue channel
+    Alpha : value for alpha channel
+)
+
+
+>noise : generates 2D slices of Perlin noise
+noise(
+    scale : scale of the noise
+    offset : how fast the noise changes
+    )
+default : noise(10,0.1)
+
+
+>voronoi : generates voronoi shapes
+voronoi(
+    scale : the higher the smaller the shapes
+    speed
+    blending : the higher the more "reflective"
+)
+
+
+>shape : generates simple polygons
+shape(
+    sides
+    radius
+    smoothing : the higher the more blury the borders are
+)
+
+
+>gradient : simple gradient sequence
+gradient(
+    speed : the speed at wich the blue channel oscillates
+)
+
+
+>src : special source, accepts a texture (framebuffer) and shows it on screen
+src ( texture )
+
+
+
+
+
+
+
+
+Outputting :
+
+>out : every sources need to be outputted
+out(output)
+default : out(o0)
+
+>render : render one or every outputs
+render() : render every outputs
+render(o0) : render only output o0
+
+
+
+
+
+
+
+
+Transforms : color or geometry transforms
+color transforms :
+
+>invert : inverts the color of any visual, use 0 to bypass the effect or higher than 1 to exaggerate the effect
+invert(
+    amount
+)
+default : invert(1)
+
+
+>color : modify (multiply) the color channels of a visual
+color(
+    red
+    green
+    blue
+    alpha
+)
+
+
+>brightness : changes the brightness of the image
+brightness(
+    amount
+)
+
+
+>luma : apllies a luma key, will remove any parts of the image with a brightness lower than the treshold value
+luma(
+    treshold
+    tolerance
+)
+
+
+>hue : rotates the hue of colors, inputting any integer will have unnoticeable effects since each unit represents a whole turn in the color wheel. for example 0.5 will output complementary colors
+hue(
+    amount
+)
+
+
+
+geometry transforms :
+
+>rotate : rotate o texture by some amount of radians, can precise using Math.PI, can set a speed for automatic rotation
+rotate(
+    angle
+    speed
+)
+
+
+>scale : zoom in or out. can also scale only horizontally or vertically. 0.5 for half the size and 2 for double the size. can also use offset argument to place the center of sclaing other than the center of the screen
+scale(
+    amount
+    xMult
+    yMult
+    offsetX
+    offsetY
+)
+
+
+>scroll : move texture left and right, up and down
+scroll(
+    scrollX
+    scrollY
+    speedX
+    speedY
+)
+
+
+>kaleid : kaleidoscope with nSides repetition
+kaleid(
+    nSides
+)
+
+
+
+
+
+
+
+
+Blending :
